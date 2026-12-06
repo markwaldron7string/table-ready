@@ -5,36 +5,40 @@ const guests = [
     guestNumber: 1,
     drink: "Water",
     appetizer: "",
-    entree: "Cheeseburger"
+    entree: "Cheeseburger",
   },
-  { 
+  {
     guestNumber: 2,
     drink: "Coke",
     appetizer: "Fries",
-    entree: ""
+    entree: "",
   },
-  { 
+  {
     guestNumber: 3,
     drink: "",
     appetizer: "",
-    entree: ""
-  }
+    entree: "",
+  },
 ];
 
-console.log(`Table number: ${tableNumber}`);
-console.log(`Number of guests: ${guestCount}`);
+function tableOrder(tableNumber, guestCount, guests) {
+  console.log(`Table number: ${tableNumber}`);
+  console.log(`Number of guests: ${guestCount}`);
 
-for (const guest of guests) {
-  if (guest.drink || guest.appetizer || guest.entree) {
-    console.log(`Guest #: ${guest.guestNumber}`);
+  for (const guest of guests) {
+    if (guest.drink || guest.appetizer || guest.entree) {
+      console.log(`Guest #: ${guest.guestNumber}`);
+      if (guest.drink) {
+        console.log(`Drink: ${guest.drink}`);
+      }
+      if (guest.appetizer) {
+        console.log(`Appetizer: ${guest.appetizer}`);
+      }
+      if (guest.entree) {
+        console.log(`Entree: ${guest.entree}`);
+      }
+    }
   }
-    if (guest.drink) {
-      console.log(`Drink: ${guest.drink}`);
-    }
-    if (guest.appetizer) {
-      console.log(`Appetizer: ${guest.appetizer}`);
-    }
-    if (guest.entree) {
-      console.log(`Entree: ${guest.entree}`);
-    }
 }
+
+tableOrder(tableNumber, guestCount, guests);
