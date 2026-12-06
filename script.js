@@ -1,27 +1,40 @@
 const tableNumber = 5;
 const guestCount = 3;
-const guests = [];
-
-guests.push(
-  { 
+const guests = [
+  {
     guestNumber: 1,
     drink: "Water",
     appetizer: "",
     entree: "Cheeseburger"
-  });
-guests.push(
+  },
   { 
     guestNumber: 2,
     drink: "Coke",
     appetizer: "Fries",
     entree: ""
-  });
-guests.push(
+  },
   { 
     guestNumber: 3,
     drink: "",
     appetizer: "",
     entree: ""
-  });
+  }
+];
 
-console.log(guests[0]);
+console.log(`Table number: ${tableNumber}`);
+console.log(`Number of guests: ${guestCount}`);
+
+for (const guest of guests) {
+  if (guest.drink || guest.appetizer || guest.entree) {
+    console.log(`Guest #: ${guest.guestNumber}`);
+  }
+    if (guest.drink) {
+      console.log(`Drink: ${guest.drink}`);
+    }
+    if (guest.appetizer) {
+      console.log(`Appetizer: ${guest.appetizer}`);
+    }
+    if (guest.entree) {
+      console.log(`Entree: ${guest.entree}`);
+    }
+}
