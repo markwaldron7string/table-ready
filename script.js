@@ -22,8 +22,20 @@ const guests = [
 ];
 
 function tableOrder(tableNumber, guestCount, guests) {
-  console.log(`Table number: ${tableNumber}`);
-  console.log(`Number of guests: ${guestCount}`);
+  if (tableNumber <= 0 || tableNumber > 20) {
+    console.log("Please enter a valid table number (1-20)");
+    return;
+  }
+  if (tableNumber > 0 && tableNumber < 21) {
+    console.log(`Table number: ${tableNumber}`);
+  }
+  if (guestCount <= 0 || guestCount > 6) {
+    console.log("Please enter a valid number of guests (1-6)");
+    return;
+  }
+  if (guestCount > 0 && guestCount < 7) {
+    console.log(`Number of guests: ${guestCount}`);
+  }
 
   for (const guest of guests) {
     if (guest.drink || guest.appetizer || guest.entree) {
