@@ -36,7 +36,6 @@ h4 {
   margin-bottom: 1rem;
 }
 
-/* Main Sections */
 body > section {
   background: #fff;
   border: 1px solid #ddd;
@@ -45,7 +44,6 @@ body > section {
   margin-bottom: 1.5rem;
 }
 
-/* Form Inputs & Labels */
 p {
   margin-bottom: 0.75rem;
 }
@@ -68,7 +66,6 @@ select {
   background: #fff;
 }
 
-/* Buttons */
 button {
   padding: 0.6rem 1.2rem;
   font-size: 0.95rem;
@@ -95,7 +92,6 @@ button:hover {
   background-color: #eee;
 }
 
-/* Responsive Guest Cards Grid (Default / 1280px Laptop: 3 columns) */
 #guest-orders-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -110,7 +106,6 @@ button:hover {
   background-color: #fafafa;
 }
 
-/* Kitchen Ticket Output */
 #kitchen-ticket-container {
   margin-top: 1.5rem;
 }
@@ -128,19 +123,16 @@ button:hover {
   padding: 0.75rem 0;
 }
 
-/* ================= TABLET (768px and below) ================= */
 @media (max-width: 768px) {
   body {
     padding: 1.25rem;
   }
 
-  /* 2 columns for guest cards */
   #guest-orders-container {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* ================= PHONE (390px and below) ================= */
 @media (max-width: 390px) {
   body {
     padding: 0.75rem;
@@ -154,12 +146,10 @@ button:hover {
     padding: 1rem;
   }
 
-  /* 1 column for guest cards */
   #guest-orders-container {
     grid-template-columns: 1fr;
   }
 
-  /* Full-width stacked buttons for easier thumb tapping */
   button {
     width: 100%;
     margin-right: 0;
