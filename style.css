@@ -1,5 +1,167 @@
-html {
-  height: 100%;
-  background: 50% 50% no-repeat
-    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background-color: #f8f9fa;
+  padding: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+h2 {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-weight: normal;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+/* Main Sections */
+body > section {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Form Inputs & Labels */
+p {
+  margin-bottom: 0.75rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  font-weight: 600;
+  gap: 0.25rem;
+}
+
+input,
+select {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+  background: #fff;
+}
+
+/* Buttons */
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid #222;
+  border-radius: 4px;
+  background-color: #222;
+  color: #fff;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  background-color: #444;
+}
+
+#clear-button {
+  background-color: #fff;
+  color: #222;
+}
+
+#clear-button:hover {
+  background-color: #eee;
+}
+
+/* Responsive Guest Cards Grid (Default / 1280px Laptop: 3 columns) */
+#guest-orders-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.guest-order {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 1rem;
+  background-color: #fafafa;
+}
+
+/* Kitchen Ticket Output */
+#kitchen-ticket-container {
+  margin-top: 1.5rem;
+}
+
+#kitchen-ticket-container h2 {
+  color: #222;
+  font-size: 1.25rem;
+  border-bottom: 2px solid #222;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#kitchen-ticket-container div {
+  border-bottom: 1px dashed #ccc;
+  padding: 0.75rem 0;
+}
+
+/* ================= TABLET (768px and below) ================= */
+@media (max-width: 768px) {
+  body {
+    padding: 1.25rem;
+  }
+
+  /* 2 columns for guest cards */
+  #guest-orders-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= PHONE (390px and below) ================= */
+@media (max-width: 390px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  body > section {
+    padding: 1rem;
+  }
+
+  /* 1 column for guest cards */
+  #guest-orders-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* Full-width stacked buttons for easier thumb tapping */
+  button {
+    width: 100%;
+    margin-right: 0;
+  }
 }
