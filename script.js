@@ -1,56 +1,89 @@
-const tableNumber = 5;
-const guestCount = 3;
-const guests = [
-  {
-    guestNumber: 1,
-    drink: "Water",
-    appetizer: "",
-    entree: "Cheeseburger",
-  },
-  {
-    guestNumber: 2,
-    drink: "Coke",
-    appetizer: "Fries",
-    entree: "",
-  },
-  {
-    guestNumber: 3,
-    drink: "",
-    appetizer: "",
-    entree: "",
-  },
-];
+const tableNumberInput = document.getElementById("table-number");
+const guestCountInput = document.getElementById("guest-count");
+const guestTemplate = document.getElementById("guest-template");
+const guestOrdersContainer = document.getElementById("guest-orders-container");
+const createOrdersButton = document.getElementById("create-orders-button");
+const generateTicketButton = document.getElementById("generate-ticket-button");
+const clearButton = document.getElementById("clear-button");
+const kitchenTicketContainer = document.getElementById("kitchen-ticket-container");
 
-function tableOrder(tableNumber, guestCount, guests) {
-  if (tableNumber <= 0 || tableNumber > 20) {
-    console.log("Please enter a valid table number (1-20)");
+createOrdersButton.addEventListener("click", function() {
+  const guestCount = parseInt(guestCountInput.value, 10);
+
+  guestOrdersContainer.innerHTML = "";
+
+  if (isNaN(guestCount) || guestCount < 1 || guestCount > 6) {
     return;
   }
-  if (tableNumber > 0 && tableNumber < 21) {
-    console.log(`Table number: ${tableNumber}`);
+
+  for (let i = 0; i < guestCount; i++) {
+    const guestClone = guestTemplate.content.cloneNode(true);
+    const guestNumber = guestClone.querySelector(".guest-number");
+    const drinkSelect = guestClone.querySelector(".drink-select");
+    const appetizerSelect = guestClone.querySelector(".appetizer-select");
+    const entreeSelect = guestClone.querySelector(".entree-select");
+
+    guestNumber.textContent = `Guest ${i + 1}`;
+
+    guestOrdersContainer.appendChild(guestClone);
   }
-  if (guestCount <= 0 || guestCount > 6) {
-    console.log("Please enter a valid number of guests (1-6)");
-    return;
+});
+
+generateTicketButton.addEventListener("click", function() {
+  kitchenTicketContainer.innerHTML = "";
+  
+  const tableNumber = document.querySelector("#table-number").value;
+  const guestSections = guestOrdersContainer.querySelectorAll(".guest-order");
+  const guests = [];
+
+  for (const section of guestSections) {
+    const guestNumber = section.querySelector(".guest-number").textContent;
+    const drink = section.querySelector(".drink-select").selectedOptions[0].textContent;
+    const appetizer = section.querySelector(".appetizer-select").selectedOptions[0].textContent;
+    const entree = section.querySelector(".entree-select").selectedOptions[0].textContent;
+
+    if (drink === "" && appetizer === "" && entree === "") {
+      continue;
+    }
+
+    guests.push({
+      guestNumber,
+      drink,
+      appetizer,
+      entree
+    });
   }
-  if (guestCount > 0 && guestCount < 7) {
-    console.log(`Number of guests: ${guestCount}`);
-  }
+
+  const ticketHeading = document.createElement("h2");
+  ticketHeading.textContent = `Kitchen Ticket - Table ${tableNumber}`;
+  kitchenTicketContainer.appendChild(ticketHeading);
 
   for (const guest of guests) {
-    if (guest.drink || guest.appetizer || guest.entree) {
-      console.log(`Guest #: ${guest.guestNumber}`);
-      if (guest.drink) {
-        console.log(`Drink: ${guest.drink}`);
-      }
-      if (guest.appetizer) {
-        console.log(`Appetizer: ${guest.appetizer}`);
-      }
-      if (guest.entree) {
-        console.log(`Entree: ${guest.entree}`);
-      }
-    }
-  }
-}
+    const guestTicket = document.createElement("div");
+    
+    const guestHeading = document.createElement("h3");
+    guestHeading.textContent = guest.guestNumber;
+    guestTicket.appendChild(guestHeading);
 
-tableOrder(tableNumber, guestCount, guests);
+    const drinkLine = document.createElement("p");
+    drinkLine.textContent = guest.drink;
+    guestTicket.appendChild(drinkLine);
+
+    const appetizerLine = document.createElement("p");
+    appetizerLine.textContent = guest.appetizer;
+    guestTicket.appendChild(appetizerLine);
+
+    const entreeLine = document.createElement("p");
+    entreeLine.textContent = guest.entree;
+    guestTicket.appendChild(entreeLine);
+
+    kitchenTicketContainer.appendChild(guestTicket);
+  }
+});
+
+clearButton.addEventListener("click", function() {
+  tableNumberInput.value = "";
+  guestCountInput.value = "";
+  guestOrdersContainer.innerHTML = "";
+  kitchenTicketContainer.innerHTML = "";
+});
