@@ -10,7 +10,7 @@ Taking orders for multiple guests at one table can make it difficult to keep eve
 
 You need nothing installed.
 
-1. Open the [live page]([your live address, which you add after turning on GitHub Pages]).
+1. Open the [live page](https://markwaldron7string.github.io/table-ready/).
 2. Enter a table number and the number of guests, then click "Create Guest Orders." Enter each guest's drink, appetizer, and entree selections, then click "Generate Kitchen Ticket" to display the completed order.
 
 Or click "Code", then "Download ZIP", unzip the folder, and open `index.html` in your browser.
