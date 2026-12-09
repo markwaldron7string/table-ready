@@ -1,13 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="./style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pen</title>
-  </head>
-  <body>
+      <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="./style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TableReady</title>
+      </head>
+      <body>
+        <h1>TableReady</h1>
+        <h2>RESTAURANT ORDER MANAGEMENT</h2>
+        <section>
+          <h3>Table information</h3>
+            <p>
+              <label for="table-number">Table number (1-20)</label>
+              <input type="number" min="1" max="20" id="table-number">
+            </p>
+            <p>
+              <label for="guest-count">Number of guests (max: 6)</label>
+              <input type="number" min="1" max="6" id="guest-count">
+            </p>
+        </section>
+    
+        
+        <section>
+          <h3>Guest orders</h3>
+          <h4>Enter selections for each guest.</h4>
+          <div id="guest-orders-container"></div>
+          <button id="create-orders-button">Create Guest Orders</button>
+        </section>
 
+        <template id="guest-template">
+          <section class="guest-order">
+            <h3 class="guest-number">Guest</h3>
+              <p>
+                <label>DRINK
+                  <select class="drink-select">
+                    <option value="" selected></option>
+                    <option value="water">Water</option>
+                    <option value="fountain-drink">Fountain Drink</option>
+                  </select>
+                </label>
+              </p>
+              <p>
+                <label>APPETIZER
+                  <select class="appetizer-select">
+                    <option value="" selected></option>
+                    <option value="nachos">Nachos</option>
+                    <option value="fries">Fries</option>
+                    <option value="sampler">Sampler</option>
+                    <option value="party-wings">Party wings</option>
+                    <option value="spinach-dip">Spinach dip</option>
+                  </select>
+                </label>
+              </p>
+              <p>
+                <label>ENTREE
+                  <select class="entree-select">
+                    <option value="" selected></option>
+                    <option value="cheeseburger">Cheeseburger</option>
+                    <option value="chicken-sandwich">Chicken sandwich</option>
+                    <option value="steak-diane">Steak Diane</option>
+                    <option value="cobb-salad">Cobb Salad</option>
+                    <option value="lobster-roll">Lobster roll</option>
+                    <option value="pizza">Pizza</option>
+                  </select>
+                </label>
+              </p>
+          </section>
+        </template>
+      <section>
+        <button id="generate-ticket-button">Generate Kitchen Ticket</button>
+        <button id="clear-button" type="button">Clear</button>
+        <div id="kitchen-ticket-container"></div>
+      </section>
     <script src="./script.js"></script>
   </body>
 </html>
