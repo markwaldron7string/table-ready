@@ -27,25 +27,25 @@ Test case 1: Complete order
 Normal scenario
 * Table: 5
 * Guests: 2
-* Guest 1: Coke, Cheeseburger, Fries
-* Guest 2: Water, BLT, Side Salad
+* Guest 1: Fountain drink, fries, Lobster roll
+* Guest 2: Water, Sampler, Pizza
 Expected result: Both guests' complete orders appear correctly on the kitchen ticket.
 
 Test case 2: Incomplete order
 Partial order
 * Table: 12
 * Guests: 3
-* Guest 1: Coffee, no food yet
-* Guest 2: Water, Cheeseburger
+* Guest 1: Water, no food yet
+* Guest 2: Fountain drink, Cheeseburger
 * Guest 3: No selections yet
 Expected result: The ticket displays available selections without treating blank selections as errors.
 
 Test case 3: Update an existing order
 Update scenario
 * Table: 12
-* Guest 1 previously ordered coffee.
-* Guest 1 now adds a BLT.
-Expected result: The existing order is updated, and the kitchen ticket displays both coffee and BLT without creating a duplicate guest.
+* Guest 1 previously ordered water.
+* Guest 1 now adds a Chicken sandwich.
+Expected result: The existing order is updated, and the kitchen ticket displays both water and Chicken sandwich without creating a duplicate guest.
 
 Pseudocode:
 
